@@ -9,7 +9,7 @@ const routes = new Map([['/', 'browser/index.html'], ['/app.js', 'browser/app.js
 for (const name of ['index', 'client', 'services', 'regions', 'errors', 'realtime']) {
     routes.set('/sdk/' + name + '.js', resolve(sdk, name + '.js'));
 }
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
     const file = routes.get(req.url);
     if (!file) return res.writeHead(404).end();
     try {
@@ -19,4 +19,7 @@ createServer(async (req, res) => {
     } catch {
         res.writeHead(500).end('Check the SDK source directory.');
     }
-}).listen(4173, '127.0.0.1', () => console.log('http://127.0.0.1:4173'));
+});
+server.listen(Number(process.env.DEMO_PORT ?? 4173), '127.0.0.1', () => {
+    console.log('http://127.0.0.1:' + server.address().port);
+});

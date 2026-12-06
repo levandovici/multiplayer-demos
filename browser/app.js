@@ -21,7 +21,8 @@ function draw() {
         !ready ? 'Waiting for the other player...' : mine ? 'Your turn.' : 'Their turn.');
 }
 function send(command) {
-    socket.send('others', command, { moves });
+    // Only the room host can broadcast. Guests submit all events to the host.
+    socket.send(seat === 0 ? 'others' : 'host', command, { moves });
 }
 async function connect() {
     $('link').disabled = true;

@@ -26,3 +26,14 @@ Guest registration creates real test accounts. A name conflict requires a new na
 The disconnect button closes the WebSocket while room heartbeats continue. Reconnect obtains a fresh relay token and exchanges move histories. Both tabs keep player credentials and moves in memory only. Refresh, fresh sign-in, expired rooms and host migration are outside this demo. Peers are trusted. Do not award persistent rewards from this client-side result.
 
 The tests cover move validation and reconnect history rules. A live match requires a test game.
+
+## Automated browser check
+
+This optional maintainer check requires the adjacent multiplayer-api checkout, its realtime dependencies installed with npm ci in realtime/, and Microsoft Edge or a Chromium executable specified by BROWSER_PATH. Run these commands from the multiplayer-demos root.
+
+    npm ci
+    npm run test:browser
+
+The check opens two isolated headless browser sessions. It uses the JavaScript SDK and a loopback instance of the real WebSocket handler with fixture REST responses and in-memory player records. No live credentials are needed. It verifies turn ownership, a planned disconnect, a dropped connection with a missed move, matching results after four turns, and both leave requests.
+
+The test covers same-tab recovery while the host remains available. It does not exercise PHP, MySQL, live credentials, page refresh, host migration, or a relay restart.
