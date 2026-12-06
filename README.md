@@ -39,3 +39,9 @@ Guest registration creates real test accounts. A name conflict requires a new na
 The disconnect button closes the WebSocket while room heartbeats continue. Reconnect obtains a fresh relay token and exchanges move histories. Both tabs keep player credentials and moves in memory only. Refresh, fresh sign-in, expired rooms and host migration are outside this demo. Peers are trusted. Do not award persistent rewards from this client-side result.
 
 The tests cover move validation and reconnect history rules. A live match requires a test game.
+
+## License
+
+The original demo code and documentation in this repository are available under the [MIT License](LICENSE). Keep the copyright and permission notice when reusing the code.
+
+The Michitai SDKs are separate dependencies covered by the [Michitai Service SDK License](https://api.michitai.com/SDK-LICENSE). Keep that license and the SDK copyright notices with any SDK copies you distribute as part of an application. The demo license grants no rights to the backend or hosted service.
