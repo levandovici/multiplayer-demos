@@ -2,3 +2,15 @@ node_modules/
 .env*
 sdk/
 *.log
+__pycache__/
+.venv/
+cpp/build/
+unity/Assets/Multiplayer/
+unity/Assets/Multiplayer.meta
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/UserSettings/
+unity/obj/
+unity/*.csproj
+unity/*.sln*

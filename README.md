@@ -2,6 +2,17 @@
 
 Small playable examples for the Michitai Multiplayer API.
 
+Keep multiplayer-demos and multiplayer-api side by side for the default SDK paths. Each project can be run independently.
+
+| Project | Platform | What to try |
+| --- | --- | --- |
+| [Last Light](#last-light) | Browser | Play a two-player match and reconnect |
+| [Room Radar](unity/README.md) | Unity 6 | Discover a game's region and browse open rooms |
+| [Roster Draft](cpp/README.md) | C++17 | Pick two teams with offline name checks |
+| [Room Watch](python/README.md) | Python | Host or join a room and monitor occupancy |
+
+For a cross-platform walkthrough, start a Python host, find its room in Unity, then join from another Python terminal and refresh Unity. The full room should disappear from the list. Use only public game tokens with these demos.
+
 ## Last Light
 
 Two players alternate taking one or two lights from a row of seven. Whoever takes the last light wins.
