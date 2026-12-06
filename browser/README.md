@@ -37,3 +37,13 @@ This optional maintainer check requires the adjacent multiplayer-api checkout, i
 The check opens two isolated headless browser sessions. It uses the JavaScript SDK and a loopback instance of the real WebSocket handler with fixture REST responses and in-memory player records. No live credentials are needed. It verifies turn ownership, a planned disconnect, a dropped connection with a missed move, matching results after four turns, and both leave requests.
 
 The test covers same-tab recovery while the host remains available. It does not exercise PHP, MySQL, live credentials, page refresh, host migration, or a relay restart.
+
+## Full local integration
+
+Run `npm run test:full` from the repository root after the automated browser setup above. Install the adjacent API checkout's Composer dependencies first. The full run also needs Docker with Linux containers, PHP 8.2?8.5 on PATH with pdo_mysql, mbstring, intl and openssl, and the mariadb:11 image (Docker can pull it on first use).
+
+Each run creates an ephemeral MariaDB container with a loopback-only port, imports the API schema and test fixtures, and generates a game key. The runner starts PHP with the repository router, directs discovery to that server, and uses the actual relay handlers and database store. It removes the container and stops the local servers on normal completion or a test failure. No live account or production credentials are required.
+
+The browser scenario checks a same-tab reconnect and a missed move. A separate two-player probe checks a direct room with host switching enabled. The host leaves, the existing guest becomes host, and the former host rejoins as a guest. The new host must deliver a broadcast after the relay's membership cache refreshes. The returning player cannot broadcast. With switching disabled, the room must close when its host leaves.
+
+These checks cover direct rooms. They do not establish matchmaking lobby migration, a durable game snapshot, or recovery after a host process crash.

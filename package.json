@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
-    "test:browser": "node checks/browser.mjs"
+    "test:browser": "node checks/browser.mjs",
+    "test:full": "node checks/browser.mjs --full"
   },
   "engines": {
     "node": ">=22.12"
