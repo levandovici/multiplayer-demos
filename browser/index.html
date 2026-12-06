@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Light | Michitai demos</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <small>MICHITAI &nbsp; / &nbsp; TWO PLAYERS</small>
+  <h1>Last Light</h1>
+  <p>Take one or two lights each turn. Take the last to win.</p>
+  <form id="setup" autocomplete="off">
+    <label>Public game API token<input required id="key" type="password"></label>
+    <label>New guest name<input required id="name" placeholder="Maple"></label>
+    <label>Room ID <span>Leave blank to host</span><input id="room"></label>
+    <button>Start or join</button>
+  </form>
+  <section hidden id="play">
+    <p id="details"></p>
+    <div id="lights"></div>
+    <button id="one">Take 1</button> <button id="two">Take 2</button>
+    <button id="link">Disconnect</button>
+    <button id="leave">Leave</button>
+  </section>
+  <p role="status" id="status"></p>
+</main>
+<script type="module" src="/app.js"></script>
+</html>
