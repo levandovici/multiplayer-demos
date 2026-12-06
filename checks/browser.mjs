@@ -24,7 +24,7 @@ if (!full) Object.assign(store, {
     currentRoomId: async () => 'abc',
     isPlayerHost: async (_, id) => id === '1',
     hostPlayerIds: async () => new Set(['1']),
-    markConnected: async () => {}, markDisconnected: async () => {},
+    markConnected: async () => true, markDisconnected: async () => {},
     touchActivity: async () => {}, invalidateToken: async () => {}
 });
 

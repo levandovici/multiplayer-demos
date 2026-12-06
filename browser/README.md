@@ -46,4 +46,6 @@ Each run creates an ephemeral MariaDB container with a loopback-only port, impor
 
 The browser scenario checks a same-tab reconnect and a missed move. A separate two-player probe checks a direct room with host switching enabled. The host leaves, the existing guest becomes host, and the former host rejoins as a guest. The new host must deliver a broadcast after the relay's membership cache refreshes. The returning player cannot broadcast. With switching disabled, the room must close when its host leaves.
 
-These checks cover direct rooms. They do not establish matchmaking lobby migration, a durable game snapshot, or recovery after a host process crash.
+The direct-room probe opens two connections with the same guest ticket. Exactly one must remain open and receive the host broadcast. A separate waiting-lobby probe verifies that the successor can start the match, the returning former host receives HTTP 403 on start, and the resulting room preserves both roles. With switching disabled, the waiting lobby must close on host departure.
+
+After a replacement, discard the old socket and reload current membership before issuing host commands. If the lobby has closed, create or join another one. A disconnect alone does not establish a change of host. These checks do not establish durable game snapshots or recovery after a host process crash.
