@@ -68,7 +68,20 @@ export async function startStack(store, wsPort, createHttp, handler, log) {
             }
             await delay(100);
         }
-        return { base, db, close };
+        // Run one pass of the real cleanup cron against the same disposable
+        // database and internal relay endpoint. Host-crash recovery depends
+        // on this sweeper — production runs it every 1-2 minutes.
+        function cron() {
+            return execFileSync('php', ['-d', 'variables_order=EGPCS', 'cron/cleanup.php'], {
+                cwd: root, encoding: 'utf8', env: { ...process.env,
+                    DB_HOST: host + ';port=' + port, DB_USER: 'test', DB_PASS: 'test', DB_NAME: 'test_multiplayer',
+                    BASE_URL: base, CENTRAL_API_URL: '', NODE_REGION: 'eu', TOKEN_PEPPER: '',
+                    REALTIME_PUBLIC_HOST: host, REALTIME_PUBLIC_PORT: String(wsPort), REALTIME_PUBLIC_PROTOCOL: 'ws',
+                    REALTIME_INTERNAL_URL: 'http://' + host + ':' + internal.address().port, REALTIME_INTERNAL_TOKEN: internalToken
+                }
+            });
+        }
+        return { base, db, close, cron };
     } catch (error) {
         await close();
         throw error;

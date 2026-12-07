@@ -140,6 +140,8 @@ try {
         assert.equal(rows[0].n, 0);
         const { checkHandoff } = await import('./handoff.mjs');
         await checkHandoff(stack.base, key, relay('ws'), ws.address().port);
+        const { checkCrash } = await import('./crash.mjs');
+        await checkCrash(stack.base, key, relay('ws'), ws.address().port, stack);
     } else assert.equal(leaves.size, 2);
     assert.deepEqual(errors, []);
     console.log('PASS: two isolated sessions, graceful and abrupt reconnect, missed move restored, 4 turns, matching results, both leave');
